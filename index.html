@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sourav TK | Lead Infrastructure Architect</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #22d3ee;
+      --secondary: #818cf8;
+      --bg-dark: #020617;
+      --glass: rgba(15, 23, 42, 0.92);
+      --border: rgba(34, 211, 238, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: #f1f5f9;
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* --- ENHANCED SERVER ANIMATIONS --- */
+    .hero-header {
+      height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .server-video-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc51?q=80&w=2000') center/cover no-repeat;
+      filter: brightness(0.3) saturate(1.5);
+      /* Combines breathing scale and a subtle color pulse */
+      animation: serverPulse 8s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes serverPulse {
+      0% { transform: scale(1); filter: brightness(0.3) saturate(1.2); }
+      100% { transform: scale(1.1); filter: brightness(0.5) saturate(1.8); }
+    }
+
+    .scan-line {
+      position: absolute;
+      width: 100%; height: 150px;
+      background: linear-gradient(to bottom, transparent, rgba(34, 211, 238, 0.2), transparent);
+      top: -150px;
+      z-index: 2;
+      animation: scanCycle 4s linear infinite;
+    }
+
+    @keyframes scanCycle {
+      0% { top: -150px; opacity: 0; }
+      50% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    /* --- DYNAMIC BACKGROUND ENGINE --- */
+    .bg-layer {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100vh;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1), transform 2s ease;
+      opacity: 0;
+    }
+    .bg-layer.active { opacity: 0.25; transform: scale(1.05); }
+
+    /* --- LAYOUT & CARDS --- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    
+    header.top-nav {
+      position: fixed;
+      top: 0; width: 100%; padding: 25px 0;
+      z-index: 1000;
+      background: linear-gradient(to bottom, var(--bg-dark), transparent);
+    }
+
+    .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+    .status-badge {
+      font-family: 'JetBrains Mono';
+      font-size: 0.75rem;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: rgba(34, 211, 238, 0.05);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
+    }
+
+    section { min-height: 100vh; padding: 120px 0; display: flex; flex-direction: column; justify-content: center; }
+
+    .hero-text { position: relative; z-index: 10; text-align: center; }
+    .hero-h1 {
+      font-size: clamp(3rem, 12vw, 8.5rem);
+      font-weight: 900;
+      line-height: 0.8;
+      letter-spacing: -4px;
+      background: linear-gradient(to right, #fff, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(34, 211, 238, 0.3);
+    }
+
+    .grid-sys { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 40px; }
+    
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(15px);
+      padding: 40px;
+      border-radius: 30px;
+      transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .card:hover { border-color: var(--primary); transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+    .admin-focus { border-left: 4px solid var(--primary); background: linear-gradient(90deg, rgba(34, 211, 238, 0.05), transparent); }
+    .tech-pill {
+      font-family: 'JetBrains Mono';
+      font-size: 0.7rem;
+      background: rgba(255,255,255,0.05);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+      border: 1px solid rgba(34, 211, 238, 0.2);
+    }
+
+    h3 { font-size: 1.8rem; margin-bottom: 20px; font-weight: 800; }
+    .label { font-family: 'JetBrains Mono'; color: var(--secondary); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 10px; display: block; letter-spacing: 2px; }
+
+    /* --- FORM --- */
+    input, textarea {
+      width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+      padding: 20px; border-radius: 15px; color: white; margin-bottom: 15px;
+      font-family: inherit; transition: 0.3s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 15px rgba(34, 211, 238, 0.2); }
+    
+    .btn-glow {
+      background: var(--primary); color: #000; padding: 20px; border-radius: 15px;
+      font-weight: 900; width: 100%; border: none; cursor: pointer; text-transform: uppercase;
+      transition: 0.3s;
+    }
+    .btn-glow:hover { letter-spacing: 2px; box-shadow: 0 0 30px var(--primary); }
+
+    @media (max-width: 768px) { .hero-h1 { font-size: 4.5rem; } }
+  </style>
+</head>
+<body>
+
+  <div id="img2" class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=2070');"></div>
+  <div id="img3" class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1597733336794-12d05021d510?q=80&w=2000');"></div>
+  <div id="img4" class="bg-layer" style="background-image: url('https://images.unsplash.com/photo-1551703599-6b3e8379aa8c?q=80&w=2000');"></div>
+
+  <header class="top-nav">
+    <div class="container nav-flex">
+      <div style="font-weight: 900; font-size: 1.4rem; letter-spacing: -1px;">SOURAV.TK</div>
+      <div class="status-badge">● INFRA_COMMAND_ACTIVE</div>
+    </div>
+  </header>
+
+  <div class="hero-header">
+    <div class="server-video-overlay"></div>
+    <div class="scan-line"></div>
+    <div class="hero-text" data-aos="zoom-out" data-aos-duration="1500">
+      <span class="label">Systems & Infrastructure Architect</span>
+      <h1 class="hero-h1">INFRA<br>ENGINEER.</h1>
+      <p style="font-size: 1.4rem; color: #94a3b8; max-width: 600px; margin: 30px auto;">
+        Specializing in enterprise server management, high-availability clusters, and secure network design.
+      </p>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <section class="scroll-target" data-bg="img2">
+      <div data-aos="fade-right">
+        <span class="label">Primary Core</span>
+        <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 40px;">Server Administration</h2>
+        
+        <div class="grid-sys">
+          <div class="card admin-focus">
+            <h3>Directory Services</h3>
+            <p style="color: #94a3b8; margin-bottom: 20px;">Expert-level management of Domain Controllers and identity infrastructure.</p>
+            <div class="tech-pill">Active Directory (AD DS)</div>
+            <div class="tech-pill">Group Policy (GPO)</div>
+            <div class="tech-pill">DNS / DHCP / IPAM</div>
+            <div class="tech-pill">Azure AD Connect</div>
+          </div>
+
+          <div class="card admin-focus">
+            <h3>Virtualization Stack</h3>
+            <p style="color: #94a3b8; margin-bottom: 20px;">Designing resilient compute clusters for 24/7 retail uptime.</p>
+            <div class="tech-pill">VMware ESXi & vCenter</div>
+            <div class="tech-pill">Proxmox VE Clusters</div>
+            <div class="tech-pill">Microsoft Hyper-V</div>
+            <div class="tech-pill">SAN/NAS Management</div>
+          </div>
+
+          <div class="card admin-focus">
+            <h3>OS Management</h3>
+            <p style="color: #94a3b8; margin-bottom: 20px;">Enterprise-grade hardening and administration of server OS environments.</p>
+            <div class="tech-pill">Windows Server 2022</div>
+            <div class="tech-pill">Ubuntu/CentOS Linux</div>
+            <div class="tech-pill">IIS & Apache Web Servers</div>
+            <div class="tech-pill">PowerShell Automation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scroll-target" data-bg="img3">
+      <div data-aos="fade-up">
+        <span class="label">Validated Expertise</span>
+        <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 40px;">Technical Stack</h2>
+        
+        <div class="grid-sys">
+          <div class="card">
+            <h4 style="color: var(--primary); margin-bottom: 15px;">NETWORKING & SECURITY</h4>
+            <div class="tech-pill">CCNA (Routing & Switching)</div>
+            <div class="tech-pill">Fortinet FortiGate (NSE 4)</div>
+            <div class="tech-pill">Sophos XG/XGS Architect</div>
+            <div class="tech-pill">SonicWall Administration</div>
+            <div class="tech-pill">IPSec / SSL VPN</div>
+          </div>
+
+          <div class="card">
+            <h4 style="color: var(--primary); margin-bottom: 15px;">CLOUD & INFRA</h4>
+            <div class="tech-pill">AWS Certified</div>
+            <div class="tech-pill">AZ-900 Microsoft Azure</div>
+            <div class="tech-pill">MCSA: Server 2016/19</div>
+            <div class="tech-pill">HCSA Certification</div>
+          </div>
+
+          <div class="card">
+            <h4 style="color: var(--primary); margin-bottom: 15px;">FULL-STACK UTILITIES</h4>
+            <div class="tech-pill">HTML5 / CSS3</div>
+            <div class="tech-pill">JavaScript</div>
+            <div class="tech-pill">Node.js</div>
+            <div class="tech-pill">SQL Database</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scroll-target" data-bg="img4">
+      <div data-aos="fade-left">
+        <h2 style="font-size: 3rem; font-weight: 900; margin-bottom: 40px;">Operational History</h2>
+        
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="label">Project // Greens Hyper Market – Thalap</span>
+          <h3>Infrastructure Modernization</h3>
+          <p style="color: #94a3b8; margin-bottom: 15px;">Complete overhaul of IT infrastructure during branch renovation to enhance data security and operational efficiency.</p>
+          <div class="tech-pill">Structured Networking</div>
+          <div class="tech-pill">Advanced Firewall Implementation</div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="label">Project // Grand Hyper – Payyanur Branch</span>
+          <h3>Full-Scale Infrastructure Launch</h3>
+          <p style="color: #94a3b8; margin-bottom: 15px;">Execution of a comprehensive IT project for a new outlet launch, covering centralized systems and security compliance.</p>
+          <div class="tech-pill">Centralized Server Config</div>
+          <div class="tech-pill">Point of Sale (POS) Terminals</div>
+        </div>
+
+        <div class="card">
+          <span class="label">Project // Grand Hyper – Karukapalli</span>
+          <h3>New Store IT Foundation</h3>
+          <p style="color: #94a3b8; margin-bottom: 15px;">Lead architect for the complete IT infrastructure setup for a new market launch in Ernakulam.</p>
+          <div class="tech-pill">Infrastructure Architecture</div>
+          <div class="tech-pill">Operational Deployment</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scroll-target" data-bg="img1">
+      <div class="card" style="max-width: 600px; margin: 0 auto;" data-aos="zoom-in">
+        <h2 style="margin-bottom: 10px;">Secure Handshake</h2>
+        <p style="color: #94a3b8; margin-bottom: 30px;">Available for infrastructure consulting and site audits.</p>
+        
+        <form id="contactForm">
+          <input type="text" name="Name" placeholder="Full Name" required>
+          <input type="email" name="Email" placeholder="Professional Email" required>
+          <input type="tel" name="Phone" placeholder="Phone Number" required>
+          <textarea name="Message" rows="4" placeholder="Brief your infrastructure requirements..." required></textarea>
+          <button type="submit" class="btn-glow">Initialize Transmission</button>
+        </form>
+        <div id="formStatus" style="margin-top: 15px; font-family: 'JetBrains Mono'; color: var(--primary); font-size: 0.8rem;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="padding: 60px 0; text-align: center; color: #475569; font-size: 0.8rem;">
+    &copy; 2026 SOURAV TK | souravmsn@gmail.com | IT ADMINISTRATOR_PORTFOLIO
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    // BACKGROUND SLIDER SCRIPT
+    const layers = document.querySelectorAll('.bg-layer');
+    const sections = document.querySelectorAll('.scroll-target');
+
+    window.addEventListener('scroll', () => {
+      let activeId = "";
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        if (window.pageYOffset >= top - 450) {
+          activeId = section.getAttribute('data-bg');
+        }
+      });
+
+      layers.forEach(layer => {
+        layer.classList.remove('active');
+        if (layer.id === activeId) layer.classList.add('active');
+      });
+    });
+
+    // FORM HANDLER
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      status.textContent = '> SYNCING_DATA...';
+      
+      const formData = new FormData(form);
+      
+      try {
+        await fetch('https://script.google.com/macros/s/AKfycbwgYlhXjCk8k2gcYS8uZP4vOWU-YLnic0K6HxrG_8-fvVkUowadTd1A23NFiCEYxb5T/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams(formData)
+        });
+        status.textContent = '> [SUCCESS] DATA_PACKET_RECEIVED.';
+        form.reset();
+      } catch (err) { 
+        status.textContent = '> [ERROR] UPLINK_TIMEOUT.'; 
+      }
+    });
+  </script>
+</body>
+</html>
